@@ -89,18 +89,22 @@ A hybrid **C++ + x64 Assembly** encryption tool with a **blockchain-backed tampe
 
 ## Build
 
-### Windows
+CryptVault uses **CMake** (`CMakeLists.txt`).
+
+### Windows (MSYS2 MinGW64 + CMake + Ninja)
 
 ```bash
-g++ -std=c++17 -O2 -o crypt-vault.exe \
-    Crypt-Vault.cpp blockchain_audit.cpp p2p_node.cpp -lws2_32
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCRYPTVAULT_STATIC=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
 ```
 
-### Linux
+### Linux / macOS
 
 ```bash
-g++ -std=c++17 -O2 -o crypt-vault \
-    Crypt-Vault.cpp blockchain_audit.cpp p2p_node.cpp -lpthread
+cmake -B build -S . -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
 ```
 
 ### Platform Support
@@ -113,9 +117,11 @@ g++ -std=c++17 -O2 -o crypt-vault \
 
 ### Dependencies
 
-- **Windows**: `ws2_32.lib` — ships with every Windows installation
-- **Linux**: `pthread` — ships with every Linux distro
-- No external libraries required
+- **CMake** (`>= 3.22`) & a C++17 compiler (`g++`, `clang++`, or MSVC)
+- **OpenSSL** (`libssl`, `libcrypto`) & **zlib**
+- **Vendored**: `libsecp256k1` (`src/vendor/secp256k1`), `nlohmann/json`, `cpp-httplib`, `keccak`
+- **Windows system libs**: `ws2_32`, `advapi32`, `crypt32`, `gdi32`, `bcrypt`
+- **Linux**: `pthread`
 
 ---
 

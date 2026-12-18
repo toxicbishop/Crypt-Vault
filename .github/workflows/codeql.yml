@@ -36,6 +36,8 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y \
+          cmake \
+          ninja-build \
           zlib1g-dev \
           libssl-dev
 
@@ -48,7 +50,9 @@ jobs:
     - name: Build project
       if: matrix.build-mode == 'manual'
       shell: bash
-      run: make
+      run: |
+        cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+        cmake --build build
 
     - name: Perform CodeQL Analysis
       uses: github/codeql-action/analyze@v4.39.7

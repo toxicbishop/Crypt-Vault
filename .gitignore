@@ -3,6 +3,7 @@
 *.o
 *.obj
 .obj/
+build/
 Build/*
 !Build/.gitkeep
 testbuild/
